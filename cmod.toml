@@ -70,3 +70,7 @@ exclude = [
     "scoped_set_env.cc",
 ]
 extra_flags = ["-Wno-deprecated-declarations"]
+# Abseil's time zone code calls CoreFoundation on Apple platforms, as its
+# CMake build links it there (absl/time/CMakeLists.txt). Read by cmod
+# 0.1.0-alpha.12 and later (ADR 0007); earlier versions ignore it.
+frameworks = ["CoreFoundation"]
